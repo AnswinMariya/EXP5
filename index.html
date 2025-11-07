@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter Dashboard</title>
+
+  <style>
+    /* ====== Global Styling ====== */
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .dashboard {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      width: 400px;
+      padding: 30px 40px;
+      text-align: center;
+      color: #333;
+    }
+
+    .dashboard h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #ffffff;
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #764ba2, #667eea);
+    }
+
+    .result-box {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 500;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+    <h1>💱 Currency Converter</h1>
+
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" placeholder="Enter amount" />
+
+    <label for="fromCurrency">From</label>
+    <select id="fromCurrency">
+      <option value="USD">US Dollar (USD)</option>
+      <option value="INR">Indian Rupee (INR)</option>
+      <option value="EUR">Euro (EUR)</option>
+      <option value="GBP">British Pound (GBP)</option>
+    </select>
+
+    <label for="toCurrency">To</label>
+    <select id="toCurrency">
+      <option value="INR">Indian Rupee (INR)</option>
+      <option value="USD">US Dollar (USD)</option>
+      <option value="EUR">Euro (EUR)</option>
+      <option value="GBP">British Pound (GBP)</option>
+    </select>
+
+    <button onclick="convertCurrency()">Convert</button>
+
+    <div id="result" class="result-box">Converted Amount: —</div>
+
+    <footer>Designed with ❤️ by Your Name</footer>
+  </div>
+
+  <script>
+    function convertCurrency() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const from = document.getElementById("fromCurrency").value;
+      const to = document.getElementById("toCurrency").value;
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(amount) || amount <= 0) {
+        resultDiv.innerHTML = "⚠️ Please enter a valid amount!";
+        return;
+      }
+
+      const rates = {
+        USD: { INR: 83.33, EUR: 0.93, GBP: 0.78, USD: 1 },
+        INR: { USD: 0.012, EUR: 0.011, GBP: 0.0094, INR: 1 },
+        EUR: { USD: 1.07, INR: 89.56, GBP: 0.84, EUR: 1 },
+        GBP: { USD: 1.28, INR: 106.3, EUR: 1.19, GBP: 1 },
+      };
+
+      const convertedAmount = (amount * rates[from][to]).toFixed(2);
+      resultDiv.innerHTML = `💰 Converted Amount: <strong>${convertedAmount} ${to}</strong>`;
+    }
+  </script>
+</body>
+</html>
